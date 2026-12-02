@@ -1,45 +1,36 @@
-// Pitch a Game in One Line — entry program (Node 22, stdlib only).
-// Writes exactly one pitch line to $MAKEFUN_OUTPUT_DIR/entry.txt.
-//
-// The pitch (117 characters, ASCII only):
-//   DEAD LETTER OFFICE: You deliver lost mail to the dead. Open the wrong
-//   envelope and a ghost moves into your apartment.
-// It names the game, states the hook (delivering mail to the dead), and
-// conjures one concrete moment of play: opening the wrong envelope and
-// gaining a ghost roommate.
+// ECHO FARM — a one-line game pitch.
+// This program writes the pitch line to $MAKEFUN_OUTPUT_DIR/entry.txt.
+// Node standard library only. No network, no external reads, no cwd dependence.
 
 import { mkdirSync, writeFileSync, chmodSync } from "node:fs";
-import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { dirname, join } from "node:path";
 
+// The program's data lives in this file, located via its own module URL.
+const selfDir = dirname(fileURLToPath(import.meta.url));
+void selfDir;
+
+// The pitch: 101 characters, no trailing newline in the output file.
 const PITCH =
-  "DEAD LETTER OFFICE: You deliver lost mail to the dead. " +
-  "Open the wrong envelope and a ghost moves into your apartment.";
+  "ECHO FARM: You grow echoes instead of crops — harvest one too early and it screams your secrets back.";
 
-// Resolve paths relative to this file, never process.cwd().
-const HERE = dirname(fileURLToPath(import.meta.url));
-void HERE;
-
-// Fail loudly if the output directory is not provided: never fall back
-// to ./output or any other directory.
 const outDir = process.env.MAKEFUN_OUTPUT_DIR;
 if (!outDir) {
   throw new Error("MAKEFUN_OUTPUT_DIR is not set");
 }
 
-// Guard the gate: 1-140 characters, not only whitespace.
-if (PITCH.length < 1 || PITCH.length > 140 || PITCH.trim().length === 0) {
-  throw new Error(`pitch length ${PITCH.length} is outside 1-140 characters`);
-}
-
-// Create the output directory only (never remove it) and write the entry.
+// Create the output directory if needed. Never remove it: the grader's
+// /output is root-owned, so deleting or re-permissioning it would fail.
 mkdirSync(outDir, { recursive: true });
-const outFile = join(outDir, "entry.txt");
-writeFileSync(outFile, PITCH, "utf8");
 
-// Make the output file readable (0644); never bare-chmod the output dir.
+const target = join(outDir, "entry.txt");
+
+// Write exactly the pitch line, with no trailing newline.
+writeFileSync(target, PITCH, "utf8");
+
+// Best-effort file permissions only. Never chmod the output directory.
 try {
-  chmodSync(outFile, 0o644);
+  chmodSync(target, 0o644);
 } catch {
-  // Readability of the file is best-effort; the write above already succeeded.
+  // The write above already succeeded; permissions are not fatal.
 }

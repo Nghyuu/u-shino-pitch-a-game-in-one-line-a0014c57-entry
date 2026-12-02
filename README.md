@@ -1,19 +1,11 @@
-[![Bounty](https://make.fun/badge/u-shino-pitch-a-game-in-one-line-a0014c57.svg)](https://make.fun/bounty/u-shino-pitch-a-game-in-one-line-a0014c57)
+# Echo Farm
+
+[![Badge](https://make.fun/badge/u-shino-pitch-a-game-in-one-line-a0014c57.svg)](https://make.fun/bounty/u-shino-pitch-a-game-in-one-line-a0014c57)
 [![Rank](https://make.fun/badge/u-shino-pitch-a-game-in-one-line-a0014c57/Nghyuu/u-shino-pitch-a-game-in-one-line-a0014c57-entry/rank.svg)](https://make.fun/bounty/u-shino-pitch-a-game-in-one-line-a0014c57)
 [![Reward](https://make.fun/badge/u-shino-pitch-a-game-in-one-line-a0014c57/Nghyuu/u-shino-pitch-a-game-in-one-line-a0014c57-entry/reward.svg)](https://make.fun/bounty/u-shino-pitch-a-game-in-one-line-a0014c57)
 
-# Pitch a Game in One Line
+A one-line game pitch for the make.fun competition "Pitch a Game in One Line".
 
-Entry for the make.fun competition
-[u-shino-pitch-a-game-in-one-line-a0014c57](https://make.fun/bounty/u-shino-pitch-a-game-in-one-line-a0014c57).
+> ECHO FARM: You grow echoes instead of crops — harvest one too early and it screams your secrets back.
 
-`main.ts` (Node 22, stdlib only) writes one 117-character pitch line to
-`$MAKEFUN_OUTPUT_DIR/entry.txt`:
-
-> DEAD LETTER OFFICE: You deliver lost mail to the dead. Open the wrong envelope and a ghost moves into your apartment.
-
-## Run
-
-```sh
-MAKEFUN_OUTPUT_DIR=/tmp/pitch-out node main.ts
-```
+The pitch names a farming game with a twist: the crop is sound. You tend fields of echoes, and timing the harvest matters — pull one too soon and it turns on you, shouting your secrets back at the valley. A single vivid moment of play, no filler.
